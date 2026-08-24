@@ -33,6 +33,14 @@ export async function generateMetadata({ params }) {
     return {
       title: locale === 'np' ? 'हाम्रो बारेमा | NYFN गण्डकी' : 'About Us | NYFN Gandaki',
       description: locale === 'np' ? 'राष्ट्रिय युवा संघ नेपाल, गण्डकी प्रदेशको आधिकारिक वेबसाइट' : 'Official website of National Youth Federation Nepal, Gandaki Province',
+      alternates: {
+        canonical: `https://nyfngandaki.org/${locale}/about`,
+        languages: {
+          en: "https://nyfngandaki.org/en/about",
+          ne: "https://nyfngandaki.org/np/about",
+          "x-default": "https://nyfngandaki.org/en/about",
+        },
+      },
     };
   }
 

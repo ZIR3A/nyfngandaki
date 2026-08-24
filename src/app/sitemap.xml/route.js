@@ -39,7 +39,7 @@ export async function GET() {
 
   try {
     // Add dynamic members
-    const members = await MemberService.getAllMembers();
+    const members = await MemberService.getAllMembers({ status: "Active" });
     if (members && Array.isArray(members)) {
       members.forEach((member) => {
         if (member.slug) {

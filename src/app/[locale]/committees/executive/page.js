@@ -8,6 +8,14 @@ export async function generateMetadata({ params }) {
   return {
     title: locale === "np" ? "कार्यकारी समिति | NYFN Gandaki" : "Executive Committee | NYFN Gandaki",
     description: locale === "np" ? "राष्ट्रिय युवा संघ नेपाल, गण्डकी प्रदेशको केन्द्रीय नेतृत्व।" : "Meet the central leadership of National Youth Federation Nepal, Gandaki Province.",
+    alternates: {
+      canonical: `https://nyfngandaki.org/${locale}/committees/executive`,
+      languages: {
+        en: "https://nyfngandaki.org/en/committees/executive",
+        ne: "https://nyfngandaki.org/np/committees/executive",
+        "x-default": "https://nyfngandaki.org/en/committees/executive",
+      },
+    },
   };
 }
 
