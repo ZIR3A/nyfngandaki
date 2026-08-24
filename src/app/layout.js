@@ -44,6 +44,13 @@ import { Analytics } from "@vercel/analytics/react";
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning className="scroll-smooth" data-scroll-behavior="smooth">
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1933988685009702"
+          crossOrigin="anonymous"
+        ></script>
+      </head>
       <body className={`${inter.variable} ${notoSansDevanagari.variable} font-sans overflow-x-hidden`} suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
