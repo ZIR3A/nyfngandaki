@@ -12,9 +12,9 @@ export default async function AdminEventsDashboard(props) {
   const searchParams = await props.searchParams;
   const page = parseInt(searchParams?.page || "1", 10);
   const search = searchParams?.search || "";
-  
+
   // Fetch events using service
-  const { events, pagination } = await eventService.getEvents({ page, limit: 10, search });
+  const { events, pagination } = await eventService.getEvents({ page, limit: 1000, search });
 
   return (
     <div className="space-y-6 w-full">
@@ -51,7 +51,7 @@ export default async function AdminEventsDashboard(props) {
           </div>
         </div>
 
-      {/* Table */}
+        {/* Table */}
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left text-gray-500 dark:text-gray-400">
             <thead className="text-xs text-gray-700 dark:text-gray-300 uppercase bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-800">
@@ -78,12 +78,11 @@ export default async function AdminEventsDashboard(props) {
                       <div className="text-sm text-gray-500 line-clamp-1">{event.venue?.name?.en}</div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`inline-flex px-2.5 py-1 rounded-full text-xs font-semibold ${
-                        event.status === 'Upcoming' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300' :
+                      <span className={`inline-flex px-2.5 py-1 rounded-full text-xs font-semibold ${event.status === 'Upcoming' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300' :
                         event.status === 'Ongoing' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' :
-                        event.status === 'Completed' ? 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300' :
-                        'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300'
-                      }`}>
+                          event.status === 'Completed' ? 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300' :
+                            'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300'
+                        }`}>
                         {event.status}
                       </span>
                     </td>
@@ -113,21 +112,9 @@ export default async function AdminEventsDashboard(props) {
                   </tr>
                 ))
               )}
-          </tbody>
+            </tbody>
           </table>
         </div>
-
-        {/* Pagination Footer */}
-        {pagination?.totalPages > 1 && (
-          <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-            <span className="text-sm text-slate-500">
-              Showing page {pagination.page} of {pagination.totalPages}
-            </span>
-            <div className="flex gap-1">
-              {/* Pagination controls would go here */}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

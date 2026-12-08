@@ -24,19 +24,19 @@ export const eventService = {
    */
   async getEvents({ page = 1, limit = 10, search = '', status = '', category = '' } = {}) {
     await connectToDatabase();
-    
+
     const query = { isDeleted: false };
-    
+
     // Text search
     if (search) {
       query.$text = { $search: search };
     }
-    
+
     // Status filter
     if (status) {
       query.status = status;
     }
-    
+
     // Category filter (support both ObjectIds and slugs)
     if (category) {
       if (mongoose.Types.ObjectId.isValid(category)) {
@@ -53,12 +53,12 @@ export const eventService = {
     }
 
     const skip = (page - 1) * limit;
-    
+
     const [events, total] = await Promise.all([
       Event.find(query)
         .populate('category', 'name color slug')
         .populate('district', 'name slug')
-        .sort(search ? { score: { $meta: 'textScore' } } : { startDate: 1 })
+        .sort(search ? { score: { $meta: 'textScore' } } : { startDate: -1 })
         .skip(skip)
         .limit(limit)
         .lean(),
@@ -105,10 +105,10 @@ export const eventService = {
    */
   async createEvent(data) {
     await connectToDatabase();
-    
+
     // Generate slug
     const slug = await generateUniqueSlug(data.title.en);
-    
+
     // Process tags
     let processedTags = [];
     if (typeof data.tags === 'string') {
@@ -116,11 +116,11 @@ export const eventService = {
     } else if (Array.isArray(data.tags)) {
       processedTags = data.tags;
     }
-    
+
     // Process media and cover image
     let formattedMedia = [];
     let coverImage = data.coverImage || null;
-    
+
     if (data.media && Array.isArray(data.media)) {
       formattedMedia = data.media.map(m => ({
         type: m.type || (m.mimeType?.startsWith('video/') ? 'video' : m.mimeType?.includes('pdf') || m.mimeType?.includes('document') ? 'document' : 'image'),
@@ -130,13 +130,13 @@ export const eventService = {
           np: m.caption?.np || m.originalName || ''
         }
       }));
-      
+
       const featured = data.media.find(m => m.isFeatured) || data.media[0];
       if (featured && featured.url) {
         coverImage = featured.url;
       }
     }
-    
+
     const newEvent = new Event({
       ...data,
       tags: processedTags,
@@ -144,7 +144,7 @@ export const eventService = {
       coverImage,
       slug,
     });
-    
+
     await newEvent.save();
     return newEvent.toObject();
   },
@@ -154,7 +154,7 @@ export const eventService = {
    */
   async updateEvent(id, data) {
     await connectToDatabase();
-    
+
     let updateData = { ...data };
 
     // Process tags
@@ -176,19 +176,19 @@ export const eventService = {
           np: m.caption?.np || m.originalName || ''
         }
       }));
-      
+
       const featured = data.media.find(m => m.isFeatured) || data.media[0];
       if (featured && featured.url) {
         updateData.coverImage = featured.url;
       }
     }
-    
+
     const updatedEvent = await Event.findByIdAndUpdate(
       id,
       { $set: updateData },
       { new: true, runValidators: true }
     ).lean();
-    
+
     if (!updatedEvent) throw new Error('Event not found');
     return updatedEvent;
   },
@@ -203,11 +203,11 @@ export const eventService = {
       { $set: { isDeleted: true, deletedAt: new Date() } },
       { new: true }
     ).lean();
-    
+
     if (!deletedEvent) throw new Error('Event not found');
     return deletedEvent;
   },
-  
+
   /**
    * Get all event categories
    */
